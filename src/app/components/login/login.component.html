@@ -1,0 +1,133 @@
+<div class="login-page">
+
+  <!-- LEFT PANEL -->
+  <div class="login-page__left">
+    <div class="left__content">
+
+      <div class="left__logo">
+        <div class="logo-icon">🪪</div>
+        <div class="logo-text">
+          <span class="logo-text__main">UIDAI</span>
+          <span class="logo-text__sub">Digital Wallet</span>
+        </div>
+      </div>
+
+      <h1 class="left__title">
+        Your Identity,<br/>
+        <span class="highlight">Secured & Verified</span>
+      </h1>
+
+      <p class="left__desc">
+        Access your verifiable digital credentials powered by
+        the Aadhaar Sandbox Platform. Safe, fast, and always with you.
+      </p>
+
+      <div class="left__features">
+        <div class="feature">
+          <span class="feature__icon">🔐</span>
+          <span>End-to-end encrypted</span>
+        </div>
+        <div class="feature">
+          <span class="feature__icon">📱</span>
+          <span>Works offline (PWA)</span>
+        </div>
+        <div class="feature">
+          <span class="feature__icon">✅</span>
+          <span>WCAG 2.1 Accessible</span>
+        </div>
+      </div>
+
+      <!-- Floating mock cards -->
+      <div class="left__cards">
+        <div class="mock-card mock-card--1">
+          <span class="mock-card__label">Aadhaar Card</span>
+          <span class="mock-card__value">XXXX-XXXX-9012</span>
+          <span class="mock-card__badge">✓ Active</span>
+        </div>
+        <div class="mock-card mock-card--2">
+          <span class="mock-card__label">PAN Card</span>
+          <span class="mock-card__value">XXXXX1234X</span>
+          <span class="mock-card__badge">✓ Active</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="login-page__right">
+    <div class="login-form-wrap">
+
+      <div class="login-form__header">
+        <h2>Welcome Back</h2>
+        <p>Sign in to access your digital credentials</p>
+      </div>
+
+      
+
+      <!-- Error message -->
+      <div *ngIf="error()" class="form-error" role="alert">
+        ⚠️ {{ error() }}
+      </div>
+
+      <!-- Login Form -->
+      <form (ngSubmit)="onSubmit()" #loginForm="ngForm" novalidate>
+
+        <div class="form-group">
+          <label for="username">Username</label>
+          <div class="input-wrap">
+            <span class="input-icon">👤</span>
+            <input
+              id="username"
+              type="text"
+              [(ngModel)]="username"
+              name="username"
+              placeholder="Enter your username"
+              autocomplete="username"
+              aria-label="Username"
+              [disabled]="loading()"/>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="input-wrap">
+            <span class="input-icon">🔒</span>
+            <input
+              id="password"
+              [type]="showPass ? 'text' : 'password'"
+              [(ngModel)]="password"
+              name="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              aria-label="Password"
+              [disabled]="loading()"/>
+            <button
+              type="button"
+              class="toggle-pass"
+              (click)="togglePassword()"
+              [attr.aria-label]="showPass ? 'Hide password' : 'Show password'">
+              {{ showPass ? '🙈' : '👁' }}
+            </button>
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          class="btn-login"
+          [disabled]="loading()"
+          aria-label="Sign in to your wallet">
+          <span *ngIf="!loading()">Sign In →</span>
+          <span *ngIf="loading()" class="btn-spinner"></span>
+        </button>
+
+      </form>
+
+      <p class="login-form__footer">
+        Secured by <strong>UIDAI Aadhaar Sandbox</strong> · NISG Platform
+      </p>
+
+    </div>
+  </div>
+
+</div>

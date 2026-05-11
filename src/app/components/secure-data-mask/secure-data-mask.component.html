@@ -1,0 +1,31 @@
+<div class="secure-mask" [attr.data-revealed]="isRevealed">
+
+  <span class="sr-only" aria-live="assertive" aria-atomic="true">
+    {{ ariaLiveMessage }}
+  </span>
+
+  <span
+    class="secure-mask__value"
+    [attr.aria-label]="label + ': ' + (isRevealed ? sensitiveValue : 'masked')">
+    {{ displayValue }}
+  </span>
+
+  <button
+    class="secure-mask__btn"
+    type="button"
+    (click)="toggle()"
+    [attr.aria-label]="isRevealed ? 'Hide ' + label : 'Tap to reveal ' + label"
+    [attr.aria-pressed]="isRevealed"
+    [attr.title]="isRevealed ? 'Click to hide' : 'Click to reveal (auto-hides in 10s)'">
+    <span aria-hidden="true">{{ isRevealed ? '🙈 Hide' : '👁 Reveal' }}</span>
+  </button>
+
+  <span
+    *ngIf="isRevealed"
+    class="secure-mask__countdown"
+    role="timer"
+    aria-label="Data will be automatically hidden in 10 seconds">
+    Auto-hides in 10s
+  </span>
+
+</div>

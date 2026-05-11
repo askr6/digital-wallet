@@ -1,0 +1,260 @@
+.wallet-app {
+  min-height: 100vh;
+  background: linear-gradient(160deg, #e8eaf6 0%, #f0f4ff 50%, #e3f2fd 100%);
+  font-family: 'Segoe UI', sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+
+// ── NAVBAR ─────────────────────────────────────────────
+.navbar {
+  background: white;
+  border-bottom: 1px solid #e0e4f0;
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 12px rgba(26,35,126,0.08);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  &__brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  &__icon { font-size: 1.8rem; }
+
+  &__title {
+    display: block;
+    font-size: 1rem;
+    font-weight: 800;
+    color: #1a237e;
+    line-height: 1;
+  }
+
+  &__sub {
+    display: block;
+    font-size: 0.7rem;
+    color: #90a4ae;
+    letter-spacing: 0.5px;
+  }
+
+  &__user {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+}
+
+.user-avatar {
+  width: 38px; height: 38px;
+  background: linear-gradient(135deg, #1a237e, #3949ab);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+
+  &__name { font-size: 0.85rem; font-weight: 700; color: #1a237e; }
+  &__ref  { font-size: 0.72rem; color: #90a4ae; font-family: 'Courier New', monospace; }
+}
+
+.btn-logout {
+  padding: 0.4rem 1rem;
+  border: 1.5px solid #e53935;
+  color: #e53935;
+  background: white;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+
+  &:hover {
+    background: #e53935;
+    color: white;
+  }
+}
+
+// ── DASHBOARD ──────────────────────────────────────────
+.dashboard {
+  flex: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  width: 100%;
+
+  &__hero {
+    margin-bottom: 2rem;
+    h1 { font-size: 1.8rem; color: #1a237e; margin: 0 0 0.25rem; font-weight: 800; }
+    p  { color: #546e7a; margin: 0; font-size: 0.95rem; }
+  }
+}
+
+// ── STATES ─────────────────────────────────────────────
+.state-loading {
+  display: flex; flex-direction: column;
+  align-items: center; gap: 1rem;
+  padding: 4rem; color: #3949ab;
+  font-weight: 500;
+}
+
+.spinner {
+  width: 44px; height: 44px;
+  border: 4px solid #e8eaf6;
+  border-top-color: #3949ab;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.state-error, .state-empty {
+  background: white;
+  border-radius: 20px;
+  padding: 3rem;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(26,35,126,0.07);
+
+  h2 { color: #1a237e; margin: 0.5rem 0; }
+  p  { color: #78909c; }
+}
+
+.state-error { border: 1px solid #ffcdd2; }
+
+.state-icon { font-size: 3rem; display: block; margin-bottom: 0.5rem; }
+
+.btn-retry {
+  margin-top: 1rem;
+  padding: 0.6rem 1.5rem;
+  background: #1a237e;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background 0.2s;
+
+  &:hover { background: #283593; }
+}
+
+// ── CREDENTIAL GRID ────────────────────────────────────
+.credential-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+.credential-card {
+  background: white;
+  border-radius: 20px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 24px rgba(26,35,126,0.08);
+  border: 1px solid rgba(26,35,126,0.06);
+  transition: transform 0.25s, box-shadow 0.25s;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #1a237e, #3949ab);
+    border-radius: 20px 20px 0 0;
+  }
+
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 36px rgba(26,35,126,0.14);
+  }
+
+  &__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+  }
+
+  &__label {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #1a237e;
+    margin: 0 0 1rem;
+  }
+
+  &__meta {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 1rem;
+  }
+}
+
+.card-type-icon {
+  font-size: 1.8rem;
+  background: #e8eaf6;
+  width: 48px; height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-status {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+
+  &.status--active  { background: #e8f5e9; color: #2e7d32; }
+  &.status--expired { background: #fff3e0; color: #e65100; }
+  &.status--revoked { background: #ffebee; color: #b71c1c; }
+}
+
+.meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.meta-label {
+  font-size: 0.7rem;
+  color: #90a4ae;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+.meta-value {
+  font-size: 0.85rem;
+  color: #37474f;
+  font-weight: 600;
+}
+
+// ── FOOTER ─────────────────────────────────────────────
+.footer {
+  text-align: center;
+  padding: 1.5rem;
+  font-size: 0.78rem;
+  color: #90a4ae;
+  border-top: 1px solid #e0e4f0;
+  background: white;
+}
+
+// ── RESPONSIVE ─────────────────────────────────────────
+@media (max-width: 600px) {
+  .navbar { padding: 1rem; }
+  .user-info { display: none; }
+  .credential-grid { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,112 @@
+<div class="wallet-app">
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="navbar__brand">
+      <span class="navbar__icon">🪪</span>
+      <div>
+        <span class="navbar__title">UIDAI Digital Wallet</span>
+        <span class="navbar__sub">Aadhaar Sandbox Platform</span>
+      </div>
+    </div>
+
+    <div class="navbar__user">
+      <div class="user-avatar">{{ user()?.fullName?.charAt(0) }}</div>
+      <div class="user-info">
+        <span class="user-info__name">{{ user()?.fullName }}</span>
+        <span class="user-info__ref">{{ user()?.aadhaarRef }}</span>
+      </div>
+      <button class="btn-logout" (click)="logout()" aria-label="Sign out">
+        Sign Out
+      </button>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="dashboard" aria-label="Digital Credential Wallet">
+
+    <div class="dashboard__hero">
+      <h1>My Credentials</h1>
+      <p>Your verified digital identity documents, secured and always accessible.</p>
+    </div>
+
+    <!-- LOADING STATE -->
+    <div *ngIf="loading$ | async" class="state-loading" role="status" aria-live="polite">
+      <div class="spinner"></div>
+      <p>Fetching your credentials...</p>
+    </div>
+
+    <!-- ERROR STATE -->
+    <div *ngIf="(error$ | async) as error" class="state-error" role="alert">
+      <span class="state-icon">⚠️</span>
+      <h2>Something went wrong</h2>
+      <p>{{ error }}</p>
+      <button class="btn-retry" (click)="retry()">Try Again</button>
+    </div>
+
+    <!-- EMPTY + CREDENTIAL GRID -->
+    <ng-container *ngIf="!(loading$ | async) && !(error$ | async)">
+
+      <div
+        *ngIf="(credentials$ | async)?.length === 0"
+        class="state-empty"
+        role="region">
+        <span class="state-icon">📭</span>
+        <h2>No Credentials Yet</h2>
+        <p>Your verified identity credentials will appear here once issued.</p>
+      </div>
+
+      <section
+        *ngIf="(credentials$ | async)?.length! > 0"
+        class="credential-grid"
+        aria-label="Your credentials">
+
+        <article
+          *ngFor="let cred of credentials$ | async; trackBy: trackById"
+          class="credential-card"
+          [class]="'credential-card--' + cred.type">
+
+          <div class="credential-card__top">
+            <div class="card-type-icon">
+              <span *ngIf="cred.type === 'aadhaar'">🪪</span>
+              <span *ngIf="cred.type === 'pan'">💳</span>
+              <span *ngIf="cred.type === 'driving-license'">🚗</span>
+              <span *ngIf="cred.type === 'passport'">📘</span>
+            </div>
+            <span class="card-status" [class]="'status--' + cred.status">
+              ● {{ cred.status | titlecase }}
+            </span>
+          </div>
+
+          <h3 class="credential-card__label">{{ cred.label }}</h3>
+
+          <div class="credential-card__meta">
+            <div class="meta-item">
+              <span class="meta-label">Issued By</span>
+              <span class="meta-value">{{ cred.issuedBy }}</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Issue Date</span>
+              <span class="meta-value">{{ cred.issuedDate }}</span>
+            </div>
+          </div>
+
+          <app-secure-data-mask
+            [sensitiveValue]="cred.sensitiveValue"
+            [maskedValue]="cred.maskedValue"
+            [label]="cred.label + ' number'">
+          </app-secure-data-mask>
+
+        </article>
+
+      </section>
+    </ng-container>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>Secured by UIDAI Aadhaar Sandbox · NISG Platform · PWA Enabled 🔐</p>
+  </footer>
+
+</div>
